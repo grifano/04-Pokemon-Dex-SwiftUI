@@ -17,6 +17,7 @@ struct ContentView: View {
         ) private var pokedex
     
     @State private var searchText = ""
+    @State private var isFavorite = false
     
     let fetcher = FetchService()
     
@@ -28,6 +29,9 @@ struct ContentView: View {
             predicates.append(NSPredicate(format: "name contains[c] %@", searchText))
         }
         // Filter predicates
+        if isFavorite {
+            predicates.append(NSPredicate(format: "favorite == %d", true))
+        }
         
         // Combine predicates
         return NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
@@ -48,8 +52,14 @@ struct ContentView: View {
                         .frame(width: 100, height: 100)
                         
                         VStack(alignment: .leading) {
-                            Text(pokemon.name!)
-                                .font(.system(size: 22, weight: .bold))
+                            HStack {
+                                Text(pokemon.name!)
+                                    .font(.system(size: 22, weight: .bold))
+                                if pokemon.favorite {
+                                    Image(systemName: "star.fill")
+                                        .tint(.black)
+                                }
+                            }
                             HStack {
                                 ForEach(pokemon.types!, id: \.self) { type in
                                     PillTagView(for: type)
@@ -64,12 +74,19 @@ struct ContentView: View {
             .onChange(of: searchText) {
                 pokedex.nsPredicate = dynamicPredicate
             }
+            .onChange(of: isFavorite) {
+                pokedex.nsPredicate = dynamicPredicate
+            }
             .navigationDestination(for: Pokemon.self, destination: { pokemon in
                 Text(pokemon.name ?? "no name")
             })
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+                    Button {
+                        isFavorite.toggle()
+                    } label: {
+                        Label("Show favorite", systemImage: isFavorite ? "star.fill"  : "star")
+                    }
                 }
                 ToolbarItem {
                     Button("Add Item", systemImage: "plus") {
@@ -97,6 +114,10 @@ struct ContentView: View {
                     pokemonDB.speed = fetchedPokemon.speed
                     pokemonDB.shiny = fetchedPokemon.shiny
                     pokemonDB.sprite = fetchedPokemon.sprite
+                    
+                    if pokemonDB.id % 2 == 0 {
+                        pokemonDB.favorite = true
+                    }
                     
                     try viewContext.save()
                 } catch {
