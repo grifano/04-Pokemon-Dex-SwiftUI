@@ -17,12 +17,12 @@ struct PokemonDetailsView: View {
     var body: some View {
         ScrollView {
             ZStack {
-                Image(.normalgrasselectricpoisonfairy)
+                Image(pokemon.background)
                     .resizable()
                     .scaledToFit()
                     .cornerRadius(20)
                 
-                AsyncImage(url: pokemon.shiny) { image in
+                AsyncImage(url: pokemon.sprite) { image in
                     image
                         .resizable()
                         .scaledToFit()
