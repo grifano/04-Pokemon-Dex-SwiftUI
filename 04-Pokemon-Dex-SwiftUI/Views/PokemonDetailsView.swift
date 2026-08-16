@@ -16,46 +16,60 @@ struct PokemonDetailsView: View {
     
     var body: some View {
         ScrollView {
-            ZStack {
-                Image(pokemon.background)
-                    .resizable()
-                    .scaledToFit()
-                    .cornerRadius(20)
-                
-                AsyncImage(url: pokemon.sprite) { image in
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .shadow(color: .black.opacity(0.8), radius: 12)
-                } placeholder: {
-                    ProgressView()
-                }
-            }
-            
-            HStack {
-                ForEach(pokemon.types!, id: \.self) { type in
-                    PillTagView(for: type)
-                }
-                Spacer()
-                
-                Button {
-                    pokemon.favorite.toggle()
-                    
-                    do {
-                        try viewContex.save()
-                    } catch {
-                        print(error)
+            VStack(spacing: 12) {
+                Section {
+                    ZStack {
+                        Image(pokemon.background)
+                            .resizable()
+                            .scaledToFit()
+                            .cornerRadius(20)
+                        
+                        AsyncImage(url: pokemon.sprite) { image in
+                            image
+                                .resizable()
+                                .scaledToFit()
+                                .shadow(color: .black.opacity(0.8), radius: 12)
+                        } placeholder: {
+                            ProgressView()
+                        }
                     }
-                } label: {
-                    Image(systemName: pokemon.favorite ? "star.fill" : "star")
-                        .font(.system(size: 24))
-                        .tint(.yellow)
+                    
+                    HStack {
+                        ForEach(pokemon.types!, id: \.self) { type in
+                            PillTagView(for: type)
+                        }
+                        Spacer()
+                        
+                        Button {
+                            pokemon.favorite.toggle()
+                            
+                            do {
+                                try viewContex.save()
+                            } catch {
+                                print(error)
+                            }
+                        } label: {
+                            Image(systemName: pokemon.favorite ? "star.fill" : "star")
+                                .font(.system(size: 24))
+                                .tint(.yellow)
+                        }
+                    }
+                    .padding(.vertical, 6)
                 }
+                
+                Section {
+                    StatsChartView(pokemon: pokemon)
+                }
+                .padding(.vertical, 8)
+                .background(.gray.opacity(0.1))
+                .clipShape(.rect(cornerRadius: 20))
+                
             }
-            .padding(.top, 4)
         }
         .navigationTitle(pokemon.name!.capitalized)
+        .scrollIndicators(.hidden)
         .padding(.horizontal, 20)
+        .padding(.bottom, 20)
     }
 }
 
