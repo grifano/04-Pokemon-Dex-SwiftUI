@@ -17,8 +17,8 @@ struct FetchedPokemonModel: Decodable {
     let specialAttack: Int16
     let specialDefense: Int16
     let speed: Int16
-    let sprite: URL
-    let shiny: URL
+    let spriteUrl: URL
+    let shinyUrl: URL
     
     enum CodingKeys: CodingKey {
         case id
@@ -84,7 +84,7 @@ struct FetchedPokemonModel: Decodable {
         
         let spritesContainer = try container.nestedContainer(keyedBy: CodingKeys.SpriteKeys.self, forKey: .sprites)
         
-        sprite = try spritesContainer.decode(URL.self, forKey: .sprite)
-        shiny = try spritesContainer.decode(URL.self, forKey: .shiny)
+        spriteUrl = try spritesContainer.decode(URL.self, forKey: .sprite)
+        shinyUrl = try spritesContainer.decode(URL.self, forKey: .shiny)
     }
 }

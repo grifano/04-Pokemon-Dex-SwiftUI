@@ -59,7 +59,7 @@ struct ContentView: View {
                     Section {
                         ForEach(pokedex) { pokemon in
                             NavigationLink(value: pokemon) {
-                                AsyncImage(url: pokemon.sprite) { image in
+                                AsyncImage(url: pokemon.spriteUrl) { image in
                                     image
                                         .resizable()
                                         .scaledToFit()
@@ -152,13 +152,31 @@ struct ContentView: View {
                     pokemonDB.specialAttack = fetchedPokemon.specialAttack
                     pokemonDB.specialDefense = fetchedPokemon.specialDefense
                     pokemonDB.speed = fetchedPokemon.speed
-                    pokemonDB.shiny = fetchedPokemon.shiny
-                    pokemonDB.sprite = fetchedPokemon.sprite
+                    pokemonDB.shinyUrl = fetchedPokemon.shinyUrl
+                    pokemonDB.spriteUrl = fetchedPokemon.spriteUrl
                     
                     try viewContext.save()
                 } catch {
                     print(error)
                 }
+            }
+            
+            storeSprires()
+        }
+    }
+    
+    private func storeSprires() {
+        Task {
+            do {
+                for pokemon in all {
+                    pokemon.sprite = try await URLSession.shared.data(from: pokemon.spriteUrl!).0
+                    pokemon.shiny = try await URLSession.shared.data(from: pokemon.shinyUrl!).0
+                    
+                    try viewContext.save()
+                    print("Stored sprites: \(pokemon.id): \(pokemon.name!.capitalized)")
+                }
+            } catch {
+                print(error)
             }
         }
     }

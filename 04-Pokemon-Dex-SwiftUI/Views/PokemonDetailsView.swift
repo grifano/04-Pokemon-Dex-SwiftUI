@@ -24,7 +24,7 @@ struct PokemonDetailsView: View {
                             .scaledToFit()
                             .cornerRadius(20)
                         
-                        AsyncImage(url: pokemon.sprite) { image in
+                        AsyncImage(url: pokemon.spriteUrl) { image in
                             image
                                 .resizable()
                                 .scaledToFit()
