@@ -59,6 +59,12 @@ struct FetchedPokemonModel: Decodable {
             let type = try typeDictionaryContainer.decode(String.self, forKey: .name)
             decodedTypes.append(type)
         }
+        
+        // Pigeot: ["normal", "flying"]
+        if decodedTypes.count == 2 && decodedTypes[0] == "normal" {
+            decodedTypes.swapAt(0, 1)
+        }
+        
         types = decodedTypes
         
         var decodedStats: [Int16] = []
