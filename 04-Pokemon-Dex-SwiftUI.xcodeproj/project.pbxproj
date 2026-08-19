@@ -59,6 +59,7 @@
 				Persistence/_4_Pokemon_Dex_SwiftUI.xcdatamodeld,
 				Persistence/Persistence.swift,
 				Persistence/PokemonExt.swift,
+				Views/Components/PillTagView.swift,
 			);
 			target = BA6670A63034EAB000F24997 /* DexWidgetExtension */;
 		};

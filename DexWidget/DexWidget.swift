@@ -60,11 +60,66 @@ struct SimpleEntry: TimelineEntry {
 }
 
 struct DexWidgetEntryView : View {
+    @Environment(\.widgetFamily) var widgetSizes
     var entry: Provider.Entry
     
-    var body: some View {
-        VStack {
+    var pokemonImage: some View {
             entry.sprite
+            .interpolation(.none)
+            .resizable()
+            .scaledToFit()
+            .shadow(color: .black.opacity(0.2), radius: 20)
+    }
+    
+    var pokemonTypes: some View {
+        HStack {
+            ForEach(entry.types, id: \.self) {type in
+                PillTagView(for: type)
+            }
+        }
+        .padding(8)
+        .background(.white)
+        .clipShape(.capsule)
+    }
+    
+    var body: some View {
+        
+        switch widgetSizes {
+        case .systemLarge:
+            ZStack {
+                pokemonImage
+                
+                VStack(alignment: .leading) {
+                    Text(entry.name.capitalized)
+                        .font(.largeTitle)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    
+                    Spacer()
+                    
+                    HStack {
+                        Spacer()
+                        pokemonTypes
+                    }
+                }
+            }
+        case .systemMedium:
+            HStack {
+                pokemonImage
+                Spacer()
+                VStack(alignment: .leading) {
+                    Text(entry.name.capitalized)
+                        .font(.largeTitle)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    
+                        pokemonTypes
+                }
+                .layoutPriority(1)
+                Spacer()
+            }
+        default:
+            pokemonImage
         }
     }
 }
@@ -76,7 +131,7 @@ struct DexWidget: Widget {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             if #available(iOS 17.0, *) {
                 DexWidgetEntryView(entry: entry)
-                    .containerBackground(.fill.tertiary, for: .widget)
+                    .containerBackground(Color(entry.types[0].capitalized), for: .widget)
             } else {
                 DexWidgetEntryView(entry: entry)
                     .padding()
@@ -86,6 +141,20 @@ struct DexWidget: Widget {
         .configurationDisplayName("My Widget")
         .description("This is an example widget.")
     }
+}
+
+#Preview(as: .systemLarge) {
+    DexWidget()
+} timeline: {
+    SimpleEntry.placeholder
+    SimpleEntry.placeholder2
+}
+
+#Preview(as: .systemMedium) {
+    DexWidget()
+} timeline: {
+    SimpleEntry.placeholder
+    SimpleEntry.placeholder2
 }
 
 #Preview(as: .systemSmall) {
