@@ -6,19 +6,93 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		BA6670AA3034EAB000F24997 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA6670A93034EAB000F24997 /* WidgetKit.framework */; };
+		BA6670AC3034EAB000F24997 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA6670AB3034EAB000F24997 /* SwiftUI.framework */; };
+		BA6670B73034EAB100F24997 /* DexWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA6670B53034EAB100F24997 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA9441C5302215C8003FF49B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA6670A63034EAB000F24997;
+			remoteInfo = DexWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BA6670B83034EAB100F24997 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BA6670B73034EAB100F24997 /* DexWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DexWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA6670A93034EAB000F24997 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		BA6670AB3034EAB000F24997 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		BA9441CD302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "04-Pokemon-Dex-SwiftUI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BA6670BB3034EAB100F24997 /* Exceptions for "DexWidget" folder in "DexWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = BA6670A63034EAB000F24997 /* DexWidgetExtension */;
+		};
+		BA6670BE3034EAC700F24997 /* Exceptions for "04-Pokemon-Dex-SwiftUI" folder in "DexWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				Models/Stat.swift,
+				Persistence/_4_Pokemon_Dex_SwiftUI.xcdatamodeld,
+				Persistence/Persistence.swift,
+				Persistence/PokemonExt.swift,
+			);
+			target = BA6670A63034EAB000F24997 /* DexWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		BA6670AD3034EAB000F24997 /* DexWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BA6670BB3034EAB100F24997 /* Exceptions for "DexWidget" folder in "DexWidgetExtension" target */,
+			);
+			path = DexWidget;
+			sourceTree = "<group>";
+		};
 		BA9441CF302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BA6670BE3034EAC700F24997 /* Exceptions for "04-Pokemon-Dex-SwiftUI" folder in "DexWidgetExtension" target */,
+			);
 			path = "04-Pokemon-Dex-SwiftUI";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		BA6670A43034EAB000F24997 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA6670AC3034EAB000F24997 /* SwiftUI.framework in Frameworks */,
+				BA6670AA3034EAB000F24997 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BA9441CA302215C8003FF49B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -29,10 +103,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		BA6670A83034EAB000F24997 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BA6670A93034EAB000F24997 /* WidgetKit.framework */,
+				BA6670AB3034EAB000F24997 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		BA9441C4302215C8003FF49B = {
 			isa = PBXGroup;
 			children = (
 				BA9441CF302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */,
+				BA6670AD3034EAB000F24997 /* DexWidget */,
+				BA6670A83034EAB000F24997 /* Frameworks */,
 				BA9441CE302215C8003FF49B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				BA9441CD302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI.app */,
+				BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +134,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		BA6670A63034EAB000F24997 /* DexWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA6670BC3034EAB100F24997 /* Build configuration list for PBXNativeTarget "DexWidgetExtension" */;
+			buildPhases = (
+				BA6670A33034EAB000F24997 /* Sources */,
+				BA6670A43034EAB000F24997 /* Frameworks */,
+				BA6670A53034EAB000F24997 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BA6670AD3034EAB000F24997 /* DexWidget */,
+			);
+			name = DexWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = DexWidgetExtension;
+			productReference = BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		BA9441CC302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = BA9441DD302215C9003FF49B /* Build configuration list for PBXNativeTarget "04-Pokemon-Dex-SwiftUI" */;
@@ -55,10 +163,12 @@
 				BA9441C9302215C8003FF49B /* Sources */,
 				BA9441CA302215C8003FF49B /* Frameworks */,
 				BA9441CB302215C8003FF49B /* Resources */,
+				BA6670B83034EAB100F24997 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				BA6670B63034EAB100F24997 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				BA9441CF302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */,
@@ -80,6 +190,9 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					BA6670A63034EAB000F24997 = {
+						CreatedOnToolsVersion = 26.6;
+					};
 					BA9441CC302215C8003FF49B = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -100,11 +213,19 @@
 			projectRoot = "";
 			targets = (
 				BA9441CC302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */,
+				BA6670A63034EAB000F24997 /* DexWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		BA6670A53034EAB000F24997 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BA9441CB302215C8003FF49B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +236,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		BA6670A33034EAB000F24997 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BA9441C9302215C8003FF49B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +252,75 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		BA6670B63034EAB100F24997 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA6670A63034EAB000F24997 /* DexWidgetExtension */;
+			targetProxy = BA6670B53034EAB100F24997 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		BA6670B93034EAB100F24997 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G6WZD4WL45;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DexWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DexWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.grifano.-4-Pokemon-Dex-SwiftUI.DexWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA6670BA3034EAB100F24997 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G6WZD4WL45;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DexWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DexWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.grifano.-4-Pokemon-Dex-SwiftUI.DexWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		BA9441DB302215C9003FF49B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -313,6 +509,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		BA6670BC3034EAB100F24997 /* Build configuration list for PBXNativeTarget "DexWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA6670B93034EAB100F24997 /* Debug */,
+				BA6670BA3034EAB100F24997 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		BA9441C8302215C8003FF49B /* Build configuration list for PBXProject "04-Pokemon-Dex-SwiftUI" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
