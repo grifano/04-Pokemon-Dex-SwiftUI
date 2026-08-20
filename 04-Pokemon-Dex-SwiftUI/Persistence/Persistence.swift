@@ -52,6 +52,8 @@ struct PersistenceController {
         container = NSPersistentContainer(name: "_4_Pokemon_Dex_SwiftUI")
         if inMemory {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
+        } else {
+            container.persistentStoreDescriptions.first!.url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.grifano.-4-Pokemon-Dex-SwiftUI.DexGroup")!.appending(path: "_4_Pokemon_Dex_SwiftUI.sqlite")
         }
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
