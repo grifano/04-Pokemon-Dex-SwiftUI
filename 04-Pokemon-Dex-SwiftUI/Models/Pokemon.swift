@@ -95,4 +95,19 @@ class Pokemon: Decodable {
         spriteUrl = try spritesContainer.decode(URL.self, forKey: .sprite)
         shinyUrl = try spritesContainer.decode(URL.self, forKey: .shiny)
     }
+    
+    var stats: [Stat] {
+        [
+            Stat(id: 1, name: "HP", value: hp),
+            Stat(id: 2, name: "Attack", value: attack),
+            Stat(id: 3, name: "Defense", value: defense),
+            Stat(id: 4, name: "Special Attack", value: specialAttack),
+            Stat(id: 5, name: "Special Defense", value: specialDefense),
+            Stat(id: 6, name: "Speed", value: speed)
+        ]
+    }
+    
+    var highestStat: Stat {
+        stats.max {$0.value < $1.value}!
+    }
 }
