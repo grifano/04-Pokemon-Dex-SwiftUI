@@ -8,5 +8,5 @@
 struct Stat: Identifiable {
     let id: Int
     let name: String
-    let value: Int16
+    let value: Int
 }
