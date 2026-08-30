@@ -1,24 +1,32 @@
 //
-//  FetchedPokemonModel.swift
+//  Pokemon.swift
 //  04-Pokemon-Dex-SwiftUI
 //
-//  Created by sorlenko on 05/08/2026.
+//  Created by sorlenko on 21/08/2026.
+//
 //
 
 import Foundation
+import SwiftData
+import SwiftUI
 
-struct FetchedPokemonModel: Decodable {
-    let id: Int16
-    let name: String
-    let types: [String]
-    let hp: Int16
-    let attack: Int16
-    let defense: Int16
-    let specialAttack: Int16
-    let specialDefense: Int16
-    let speed: Int16
-    let spriteUrl: URL
-    let shinyUrl: URL
+@Model
+class Pokemon: Decodable {
+    
+    @Attribute(.unique) var id: Int
+    var name: String
+    var types: [String]
+    var hp: Int
+    var attack: Int
+    var defense: Int
+    var specialAttack: Int
+    var specialDefense: Int
+    var speed: Int
+    var spriteUrl: URL
+    var shinyUrl: URL
+    var sprite: Data?
+    var shiny: Data?
+    var favorite: Bool = false
     
     enum CodingKeys: CodingKey {
         case id
@@ -45,10 +53,10 @@ struct FetchedPokemonModel: Decodable {
         }
     }
     
-    init(from decoder: any Decoder) throws {
+    required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
-        id = try container.decode(Int16.self, forKey: .id)
+        id = try container.decode(Int.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
         
         var decodedTypes: [String] = []
@@ -67,11 +75,11 @@ struct FetchedPokemonModel: Decodable {
         
         types = decodedTypes
         
-        var decodedStats: [Int16] = []
+        var decodedStats: [Int] = []
         var statsContainer = try container.nestedUnkeyedContainer(forKey: .stats)
         while !statsContainer.isAtEnd {
             let statDictionaryContainer = try statsContainer.nestedContainer(keyedBy: CodingKeys.StatDictionaryKeys.self)
-            let baseStat = try statDictionaryContainer.decode(Int16.self, forKey: .baseStat)
+            let baseStat = try statDictionaryContainer.decode(Int.self, forKey: .baseStat)
             decodedStats.append(baseStat)
         }
         
@@ -86,5 +94,20 @@ struct FetchedPokemonModel: Decodable {
         
         spriteUrl = try spritesContainer.decode(URL.self, forKey: .sprite)
         shinyUrl = try spritesContainer.decode(URL.self, forKey: .shiny)
+    }
+    
+    var stats: [Stat] {
+        [
+            Stat(id: 1, name: "HP", value: hp),
+            Stat(id: 2, name: "Attack", value: attack),
+            Stat(id: 3, name: "Defense", value: defense),
+            Stat(id: 4, name: "Special Attack", value: specialAttack),
+            Stat(id: 5, name: "Special Defense", value: specialDefense),
+            Stat(id: 6, name: "Speed", value: speed)
+        ]
+    }
+    
+    var highestStat: Stat {
+        stats.max {$0.value < $1.value}!
     }
 }

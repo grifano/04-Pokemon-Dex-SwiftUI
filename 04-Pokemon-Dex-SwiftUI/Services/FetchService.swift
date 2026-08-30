@@ -14,7 +14,7 @@ struct FetchService {
     
     private let baseUrl = URL(string: "https://pokeapi.co/api/v2/pokemon")!
     
-    func fetchPokemon(_ id: Int) async throws -> FetchedPokemonModel {
+    func fetchPokemon(_ id: Int) async throws -> Pokemon {
         
         let fetchUrl = baseUrl.appending(path: String(id))
         let (data, response) = try await URLSession.shared.data(from: fetchUrl)
@@ -25,7 +25,7 @@ struct FetchService {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         
-        let pokemon = try decoder.decode(FetchedPokemonModel.self, from: data)
+        let pokemon = try decoder.decode(Pokemon.self, from: data)
         
         print("Fetched: \(pokemon.id): \(pokemon.name.capitalized)")
         return pokemon
