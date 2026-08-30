@@ -18,20 +18,19 @@ struct ContentView: View {
     
     let fetcher = FetchService()
     
-    private var dynamicPredicate: NSPredicate {
-        var predicates: [NSPredicate] = []
-        
-        // Search predicates
-        if !searchText.isEmpty {
-            predicates.append(NSPredicate(format: "name contains[c] %@", searchText))
+    private var dynamicPredicate: Predicate<Pokemon> {
+        #Predicate { pokemon in
+            if isFavorite && !searchText.isEmpty {
+                pokemon.favorite && pokemon.name.localizedStandardContains(searchText)
+            } else if isFavorite {
+                pokemon.favorite
+            } else if !searchText.isEmpty {
+                pokemon.name.localizedStandardContains(searchText)
+            } else {
+                true
+            }
         }
-        // Filter predicates
-        if isFavorite {
-            predicates.append(NSPredicate(format: "favorite == %d", true))
-        }
         
-        // Combine predicates
-        return NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
     }
     
     var body: some View {
@@ -52,7 +51,7 @@ struct ContentView: View {
             NavigationStack {
                 List {
                     Section {
-                        ForEach(pokedex) { pokemon in
+                        ForEach((try? pokedex.filter(dynamicPredicate)) ?? pokedex) { pokemon in
                             NavigationLink(value: pokemon) {
                                 if pokemon.sprite == nil {
                                     AsyncImage(url: pokemon.spriteUrl) { image in
@@ -115,13 +114,16 @@ struct ContentView: View {
                 }
                 .navigationTitle("Pokemon")
                 .searchable(text: $searchText, prompt: "Find a pokemon")
+                .animation(.default, value: searchText)
                 .navigationDestination(for: Pokemon.self, destination: { pokemon in
                     PokemonDetailsView(pokemon: pokemon)
                 })
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
-                            isFavorite.toggle()
+                            withAnimation {
+                                isFavorite.toggle()
+                            }
                         } label: {
                             Label("Show favorite", systemImage: isFavorite ? "star.fill"  : "star")
                         }
