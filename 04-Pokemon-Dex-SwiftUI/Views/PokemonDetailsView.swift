@@ -6,12 +6,11 @@
 //
 
 import SwiftUI
-import CoreData
+import SwiftData
 
 struct PokemonDetailsView: View {
-    @Environment(\.managedObjectContext) private var viewContex
-    @EnvironmentObject private var pokemon: Pokemon
-    
+    @Environment(\.modelContext) private var modelContex
+    var pokemon: Pokemon
     @State private var showShiny = false
     
     var body: some View {
@@ -44,7 +43,7 @@ struct PokemonDetailsView: View {
                     }
                     
                     HStack {
-                        ForEach(pokemon.types!, id: \.self) { type in
+                        ForEach(pokemon.types, id: \.self) { type in
                             PillTagView(for: type)
                         }
                         Spacer()
@@ -53,7 +52,7 @@ struct PokemonDetailsView: View {
                             pokemon.favorite.toggle()
                             
                             do {
-                                try viewContex.save()
+                                try modelContex.save()
                             } catch {
                                 print(error)
                             }
@@ -76,7 +75,7 @@ struct PokemonDetailsView: View {
             }
             .animation(.smooth, value: showShiny)
         }
-        .navigationTitle(pokemon.name!.capitalized)
+        .navigationTitle(pokemon.name.capitalized)
         .scrollIndicators(.hidden)
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
@@ -94,7 +93,6 @@ struct PokemonDetailsView: View {
 
 #Preview {
     NavigationStack {
-        PokemonDetailsView()
-            .environmentObject(PersistenceController.previewPokemon)
+        PokemonDetailsView(pokemon: PersistenceController.previewPokemon)
     }
 }

@@ -10,7 +10,6 @@
 		BA6670AA3034EAB000F24997 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA6670A93034EAB000F24997 /* WidgetKit.framework */; };
 		BA6670AC3034EAB000F24997 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA6670AB3034EAB000F24997 /* SwiftUI.framework */; };
 		BA6670B73034EAB100F24997 /* DexWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		BA6670CB3038480600F24997 /* Pokemon.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA6670CA3038480600F24997 /* Pokemon.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,7 +40,6 @@
 		BA6670A73034EAB000F24997 /* DexWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DexWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA6670A93034EAB000F24997 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		BA6670AB3034EAB000F24997 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		BA6670CA3038480600F24997 /* Pokemon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Pokemon.swift; path = "04-Pokemon-Dex-SwiftUI/Models/Pokemon.swift"; sourceTree = "<group>"; };
 		BA9441CD302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "04-Pokemon-Dex-SwiftUI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -57,6 +55,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Assets.xcassets,
+				Models/Pokemon.swift,
 				Models/Stat.swift,
 				Persistence/Persistence.swift,
 				Views/Components/PillTagView.swift,
@@ -116,7 +115,6 @@
 		BA9441C4302215C8003FF49B = {
 			isa = PBXGroup;
 			children = (
-				BA6670CA3038480600F24997 /* Pokemon.swift */,
 				BA9441CF302215C8003FF49B /* 04-Pokemon-Dex-SwiftUI */,
 				BA6670AD3034EAB000F24997 /* DexWidget */,
 				BA6670A83034EAB000F24997 /* Frameworks */,
@@ -249,7 +247,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA6670CB3038480600F24997 /* Pokemon.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
