@@ -15,6 +15,7 @@ struct ContentView: View {
     
     @State private var searchText = ""
     @State private var isFavorite = false
+    @State private var isShiny = false
     
     let fetcher = FetchService()
     
@@ -46,15 +47,15 @@ struct ContentView: View {
                 .buttonStyle(.borderedProminent)
                 .font(.system(size: 24))
             }
-
+            
         } else {
             NavigationStack {
                 List {
                     Section {
                         ForEach((try? pokedex.filter(dynamicPredicate)) ?? pokedex) { pokemon in
                             NavigationLink(value: pokemon) {
-                                if pokemon.sprite == nil {
-                                    AsyncImage(url: pokemon.spriteUrl) { image in
+                                if pokemon.sprite == nil || pokemon.shiny == nil {
+                                    AsyncImage(url: isShiny ? pokemon.shinyUrl : pokemon.spriteUrl) { image in
                                         image
                                             .resizable()
                                             .scaledToFit()
@@ -63,7 +64,7 @@ struct ContentView: View {
                                     }
                                     .frame(width: 100, height: 100)
                                 } else {
-                                    pokemon.spriteImage
+                                    (isShiny ? pokemon.shinyImage : pokemon.spriteImage)
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: 100, height: 100)
@@ -119,7 +120,16 @@ struct ContentView: View {
                     PokemonDetailsView(pokemon: pokemon)
                 })
                 .toolbar {
-                    ToolbarItem(placement: .navigationBarTrailing) {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            withAnimation {
+                                isShiny.toggle()
+                            }
+                        } label: {
+                            Image(systemName: isShiny ? "wand.and.outline" : "wand.and.stars")
+                        }
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             withAnimation {
                                 isFavorite.toggle()

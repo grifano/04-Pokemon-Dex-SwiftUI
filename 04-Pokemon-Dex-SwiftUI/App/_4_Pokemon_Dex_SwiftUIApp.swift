@@ -8,10 +8,10 @@
 import SwiftUI
 import SwiftData
 
-//- [ ] Challenge 1: Show Shiny Sprites on the list in contentView. So user can switch between shiny and sprite.
-//- [ ] Challenge 2: Add filtering by type
-//- [ ] Challenge 3: Show all the sprites, or at least few more sprites after user click sprite at PokemonDetailsView
-//- [ ] Challenge 4: Add showing pokemon moves from API as a disclosure. Also can add types
+// ✅ Challenge 1: Show Shiny Sprites on the list in contentView. So user can switch between shiny and sprite.
+// [] Challenge 2: Add filtering by type
+// [] Challenge 3: Show all the sprites, or at least few more sprites after user click sprite at PokemonDetailsView
+// [] Challenge 4: Add showing pokemon moves from API as a disclosure. Also can add types
 
 @main
 struct _4_Pokemon_Dex_SwiftUIApp: App {
