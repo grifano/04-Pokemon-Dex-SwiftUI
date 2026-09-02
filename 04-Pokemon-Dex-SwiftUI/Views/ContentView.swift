@@ -12,26 +12,20 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     
     @Query(sort: \Pokemon.id, animation: .default) var pokedex: [Pokemon]
-    
+
     @State private var searchText = ""
     @State private var isFavorite = false
     @State private var isShiny = false
-    
+    @State private var currentSelectedType: PokemonTypeFilter = .all
+
     let fetcher = FetchService()
-    
-    private var dynamicPredicate: Predicate<Pokemon> {
-        #Predicate { pokemon in
-            if isFavorite && !searchText.isEmpty {
-                pokemon.favorite && pokemon.name.localizedStandardContains(searchText)
-            } else if isFavorite {
-                pokemon.favorite
-            } else if !searchText.isEmpty {
-                pokemon.name.localizedStandardContains(searchText)
-            } else {
-                true
-            }
+
+    private var filteredPokedex: [Pokemon] {
+        pokedex.filter { pokemon in
+            (searchText.isEmpty || pokemon.name.localizedStandardContains(searchText)) &&
+            (!isFavorite || pokemon.favorite) &&
+            (currentSelectedType == .all || pokemon.types.contains(currentSelectedType.rawValue))
         }
-        
     }
     
     var body: some View {
@@ -52,7 +46,7 @@ struct ContentView: View {
             NavigationStack {
                 List {
                     Section {
-                        ForEach((try? pokedex.filter(dynamicPredicate)) ?? pokedex) { pokemon in
+                        ForEach(filteredPokedex) { pokemon in
                             NavigationLink(value: pokemon) {
                                 if pokemon.sprite == nil || pokemon.shiny == nil {
                                     AsyncImage(url: isShiny ? pokemon.shinyUrl : pokemon.spriteUrl) { image in
@@ -120,6 +114,22 @@ struct ContentView: View {
                     PokemonDetailsView(pokemon: pokemon)
                 })
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Menu {
+                            Picker("Filter", selection: $currentSelectedType.animation(.default)) {
+                                ForEach(PokemonTypeFilter.allCases, id: \.self) { item in
+                                    Label {
+                                        Text(item.rawValue)
+                                    } icon: {
+                                        Image(systemName: "circle.fill")
+                                            .tint(Color.fromAsset(item.rawValue.capitalized))
+                                    }
+                                }
+                            }
+                        } label: {
+                            Image(systemName: "slider.horizontal.3")
+                        }
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             withAnimation {

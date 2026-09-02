@@ -57,6 +57,7 @@
 				Assets.xcassets,
 				Models/Pokemon.swift,
 				Models/PokemonExt.swift,
+				Models/PokemonTypeFilter.swift,
 				Models/Stat.swift,
 				Persistence/Persistence.swift,
 				Views/Components/PillTagView.swift,
